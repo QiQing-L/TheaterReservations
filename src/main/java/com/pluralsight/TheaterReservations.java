@@ -15,18 +15,17 @@ public class TheaterReservations {
         String firstName = fullname.substring(0,firstNamePosition);
         String lastName = fullname.substring(firstNamePosition + 1);
 
-
         System.out.printf("What date will you be coming (MM/dd/yyyy): ");
-        String inputDate = scanner.nextLine();
-
-        System.out.printf("How many tickets would you like? ");
-        int numberOfTickets = scanner.nextInt();
-
+        String inputDate = scanner.nextLine().trim();
 
         DateTimeFormatter reservationDateFormat = DateTimeFormatter.ofPattern("MM/dd/yyyy");
         LocalDate date = LocalDate.parse(inputDate, reservationDateFormat);
 
-        System.out.println(numberOfTickets + " tickets reserved for " + date + " under " + lastName + ", " + firstName);
+        System.out.printf("How many tickets would you like? ");
+        int numberOfTickets = scanner.nextInt();
+        String ticketNum =(numberOfTickets <= 1) ? " ticket" : " tickets";
+
+        System.out.println(numberOfTickets + ticketNum + " reserved for " + date + " under " + lastName + ", " + firstName);
 
 
 
