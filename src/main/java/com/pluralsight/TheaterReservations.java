@@ -26,7 +26,7 @@ public class TheaterReservations {
         DateTimeFormatter reservationDateFormat = DateTimeFormatter.ofPattern("MM/dd/yyyy");
         LocalDate date = LocalDate.parse(inputDate, reservationDateFormat);
 
-        System.out.println(numberOfTickets + " tickets reserved for " + date + " under " +fullname);
+        System.out.println(numberOfTickets + " tickets reserved for " + date + " under " + lastName + ", " + firstName);
 
 
 
